@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Put It Back",
+  "version": "1.0.0",
+  "description": "Record settings changes and walk them back one at a time.",
+  "permissions": ["storage", "activeTab"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Put It Back", "default_popup": "popup.html" },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "run_at": "document_start"
+  }],
+  "commands": {
+    "put-it-back": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "Open Put It Back review"
+    }
+  }
+}

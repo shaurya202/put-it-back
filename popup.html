@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Put It Back</title>
+  </head>
+  <body>
+    <main>
+      <header><span class="icon" aria-hidden="true">↶</span><h1>Put It Back</h1></header>
+      <p id="site"></p>
+      <label class="recording">
+        <span><strong>Record settings changes</strong><small>Saved locally for this site</small></span>
+        <input id="record" type="checkbox" role="switch" disabled>
+      </label>
+      <button id="review" disabled>Put it back</button>
+      <p id="status" role="status"></p>
+      <button id="clear" class="clear" hidden>Clear history</button>
+      <div id="confirm" hidden>
+        <p>Delete this site’s change history?</p>
+        <button id="delete" class="clear">Delete history</button>
+        <button id="cancel" class="clear">Cancel</button>
+      </div>
+      <p id="shortcut"></p>
+    </main>
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
+</html>

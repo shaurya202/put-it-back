@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+body { margin: 0; width: 314px; background: #fcfaf4; color: #21322c; font: 14px/1.45 system-ui, sans-serif }
+main { padding: 18px }
+header { display: flex; align-items: center; gap: 10px }
+h1 { margin: 0; font-size: 22px }
+.icon { color: #fff; background: #215744; border-radius: 9px; display: grid; place-items: center; width: 34px; height: 34px; font-size: 24px }
+#site { margin: 10px 0 14px; overflow-wrap: anywhere }
+.recording { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #a9b8aa; border-radius: 10px; padding: 12px; background: #fff }
+small { display: block; color: #4f6359 }
+input { appearance: none; margin: 0; width: 39px; height: 23px; border: 1px solid #75877e; background: #dbe4dc; border-radius: 16px; flex-shrink: 0; cursor: pointer }
+input::after { display: block; content: ''; width: 17px; height: 17px; margin: 2px; border-radius: 100%; background: #fff; box-shadow: 0 0 1px #142b20 }
+input:checked { background: #215744 }
+input:checked::after { transform: translateX(16px) }
+button { font: 650 14px system-ui; cursor: pointer }
+#review { width: 100%; margin-top: 13px; padding: 10px; border: 0; border-radius: 8px; background: #215744; color: white }
+button:disabled, input:disabled { opacity: .55; cursor: default }
+#status { margin: 9px 0 }
+.clear { background: none; border: 0; color: #285543; padding: 4px 9px 4px 0; text-decoration: underline }
+#confirm p { margin: 4px 0 }
+#shortcut { margin: 10px 0 0; font-size: 12px; color: #4f6359 }
+#shortcut:empty, #site:empty { display: none }
