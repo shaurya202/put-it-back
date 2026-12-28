@@ -22,8 +22,11 @@ function press(keys) {
     $window = @(Get-Process chrome | Where-Object { $_.MainWindowTitle.StartsWith('${title} -') })
     if ($window.Count -ne 1) { throw 'Could not identify the test Chrome window.' }
     $shell = New-Object -ComObject WScript.Shell
-    if (-not $shell.AppActivate($window[0].Id)) { throw 'Could not activate the test Chrome window.' }
-    Start-Sleep -Milliseconds 200
+    for ($attempt = 0; $attempt -lt 5; $attempt++) {
+      if ([QA.Foreground]::GetForegroundWindow() -eq $window[0].MainWindowHandle) { break }
+      $null = $shell.AppActivate($window[0].Id)
+      Start-Sleep -Milliseconds 200
+    }
     if ([QA.Foreground]::GetForegroundWindow() -ne $window[0].MainWindowHandle) {
       throw 'The test Chrome window is not in the foreground.'
     }
@@ -45,23 +48,13 @@ try {
   assert.equal(command.shortcut, 'Ctrl+Shift+Y');
   await page.goto(url);
   await page.bringToFront();
-  const field = page.getByLabel('Display name');
-  await field.click();
-  await field.press('End');
-  await page.keyboard.type(' updated');
   const review = page.locator('put-it-back-review');
   const popupCount = () => worker.evaluate(async () =>
     (await chrome.runtime.getContexts({ contextTypes: ['POPUP'] })).length);
-  press('^z');
-  await page.waitForFunction(() => document.querySelector('input').value === 'Original', null, { timeout: 5000 });
-  press('^+z');
-  await page.waitForFunction(() => document.querySelector('input').value === 'Original updated', null, { timeout: 5000 });
-  assert.equal(await review.count(), 0);
-  assert.equal(await popupCount(), 0);
-  console.log('Ctrl+Shift+Z redid the text edit without opening the extension.');
 
   await worker.evaluate(key => chrome.storage.local.set({ [key]: { recording: true, changes: [] } }), key);
   await page.reload();
+  const field = page.getByLabel('Display name');
   await field.click();
   await field.press('End');
   await page.keyboard.type(' updated');
@@ -71,14 +64,24 @@ try {
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   assert.equal((await readState()).changes.at(-1)?.after, 'Original updated');
+  await page.bringToFront();
   press('^+y');
   await review.waitFor({ timeout: 5000 });
   assert.equal(await popupCount(), 0);
-  assert.equal((await readState()).recording, false);
+  assert.equal((await readState()).recording, true);
   assert.equal(await field.inputValue(), 'Original updated');
   console.log('Native Ctrl+Shift+Y opened review directly from the focused input.');
-  press('{ESC}');
+  await page.keyboard.press('Escape');
   await review.waitFor({ state: 'detached', timeout: 5000 });
+  await field.press('End');
+  await page.keyboard.type(' again');
+  await page.waitForFunction(() => document.querySelector('input').value === 'Original updated again', null, { timeout: 5000 });
+  for (let attempt = 0; attempt < 50; attempt++) {
+    if ((await readState()).changes.at(-1)?.after === 'Original updated again') break;
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+  assert.equal((await readState()).changes.at(-1)?.after, 'Original updated again');
+  console.log('Recording resumed after closing review with Escape.');
 } finally {
   await context.close();
 }

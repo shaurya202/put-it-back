@@ -1,4 +1,4 @@
-import { disabled, display, eligible, locate, radioPeers, read, restore } from './controls';
+import { canRestore, disabled, display, eligible, locate, radioPeers, read, restore } from './controls';
 import { request, same, type Change } from './model';
 
 const css = `
@@ -42,10 +42,14 @@ export class Review {
   private token = 0;
   private previousFocus?: HTMLElement;
 
-  constructor(private readonly known: Map<string, HTMLElement>) {}
+  constructor(private readonly known: Map<string, HTMLElement>, private readonly onClose: () => void) {}
+
+  get isOpen(): boolean {
+    return Boolean(this.host?.isConnected);
+  }
 
   open(changes: Change[]): void {
-    if (!this.host) {
+    if (!this.isOpen) {
       this.previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
       this.host = document.createElement('put-it-back-review');
       this.root = this.host.attachShadow({ mode: 'closed' });
@@ -60,6 +64,7 @@ export class Review {
   }
 
   private close(): void {
+    if (this.busy) return;
     this.token++;
     this.busy = false;
     cancelAnimationFrame(this.frame);
@@ -68,6 +73,7 @@ export class Review {
     this.root = undefined;
     this.panel = undefined;
     this.previousFocus?.focus({ preventScroll: true });
+    this.onClose();
   }
 
   private find(change: Change): HTMLElement | undefined {
@@ -143,11 +149,13 @@ export class Review {
         if (shouldRevert) {
           const current = this.find(change);
           const previous = getPrevious();
-          if (!current || disabled(current) || (change.previousRadio && (!previous || disabled(previous) || !radioPeers(current).includes(previous)))) {
+          if (!current || change.manualRestore || !canRestore(current) || (change.previousRadio && (!previous || disabled(previous) || !radioPeers(current).includes(previous)))) {
             failure = 'Can’t auto-revert. Restore the old value manually.';
             return;
           }
-          restore(current, change, previous);
+          const latest = (await request({ type: 'state' })).changes.at(-1);
+          if (latest?.id !== change.id) throw new Error('History changed. Reopen the review.');
+          await restore(current, change, previous);
           await new Promise(resolve => setTimeout(resolve, 120));
           const restored = this.find(change);
           const selected = getPrevious();
@@ -175,7 +183,7 @@ export class Review {
       const previous = getPrevious();
       const rect = el?.getBoundingClientRect();
       const visible = Boolean(rect?.width && rect.height && rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth);
-      const unavailable = !el || disabled(el) || el.matches('[role="slider"]') ||
+      const unavailable = !el || change.manualRestore || !canRestore(el) ||
         Boolean(change.previousRadio && (!previous || disabled(previous) || !radioPeers(el).includes(previous)));
       const message = failure || (unavailable ? (change.url !== location.href
         ? 'Can’t auto-revert on this page. Open the original page or restore the old value manually.'

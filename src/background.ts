@@ -20,7 +20,6 @@ async function update(message: Request, sender: chrome.runtime.MessageSender): P
   const wasRecording = state.recording;
   switch (message.type) {
     case 'state': return state;
-    case 'review': state.recording = false; break;
     case 'recording': state.recording = message.enabled; break;
     case 'clear': state.changes = []; break;
     case 'append': {

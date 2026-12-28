@@ -11,6 +11,7 @@ export interface Change {
   before: Value;
   after: Value;
   previousRadio?: Locator;
+  manualRestore?: boolean;
   timestamp: number;
   url: string;
 }
@@ -19,7 +20,7 @@ export interface SiteState {
   changes: Change[];
 }
 export type Request =
-  | { type: 'state' | 'review' | 'clear'; url?: string }
+  | { type: 'state' | 'clear'; url?: string }
   | { type: 'recording'; url?: string; enabled: boolean }
   | { type: 'append'; change: Change }
   | { type: 'resolve'; id: string };

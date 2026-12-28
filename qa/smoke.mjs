@@ -25,10 +25,10 @@ try {
     return tab;
   }
 
-  async function enable() {
+  async function setRecording(enabled) {
     await page.bringToFront();
     const tab = await popup();
-    await tab.locator('#record').check();
+    await tab.locator('#record').setChecked(enabled);
     await tab.waitForFunction(() => !document.querySelector('#record').disabled);
     await tab.close();
   }
@@ -77,7 +77,7 @@ try {
     const name = page.getByRole('textbox', { name: /name/i }).first();
     await name.waitFor({ timeout: 15000 });
     const original = await name.inputValue();
-    await enable();
+    await setRecording(true);
     await name.fill('Put It Back QA');
     await until(async () => (await getState())?.changes?.length === 1, 'public settings edit');
     await review();
@@ -95,7 +95,7 @@ try {
     await page.goto('http://settings.test/');
     const name = page.getByLabel('Display name');
     await name.fill('Before recording');
-    await enable();
+    await setRecording(true);
     await name.fill('Changed');
     await page.getByLabel('Alerts').check();
     await page.getByLabel('Theme').press('End');
@@ -104,28 +104,52 @@ try {
     assert.ok(await page.getByLabel('Comfortable').isChecked());
     await page.getByRole('slider').press('ArrowRight');
     await page.getByRole('switch', { name: 'Sync' }).click();
+    const description = page.getByRole('textbox', { name: 'Description' });
+    await description.fill('Changed description');
+    const language = page.getByRole('combobox', { name: 'Language' });
+    await language.click();
+    await page.getByRole('option', { name: 'Spanish' }).click();
     await page.getByLabel('Password').fill('do-not-store');
     await page.getByLabel('Internal note').fill('also-do-not-store');
-    await until(async () => (await getState())?.changes?.length >= 6, 'six nonsensitive edits').catch(async error => { console.error((await getState())?.changes.map(change => change.control.kind)); throw error; });
+    await until(async () => (await getState())?.changes?.length >= 8, 'eight nonsensitive edits').catch(async error => { console.error((await getState())?.changes.map(change => change.control.kind)); throw error; });
     const { changes } = await getState();
-    assert.deepEqual(changes.map(change => change.after), ['Changed', true, 'Dark', true, '5', true]);
+    assert.deepEqual(changes.map(change => change.after), ['Changed', true, 'Dark', true, '5', true, 'Changed description', 'Spanish']);
     assert.equal(changes[0].before, 'Before recording');
     assert.equal(changes[3].previousRadio?.label, 'Compact');
     await review();
-    assert.match(await overlay('.values'), /Off \/ unselected.*On \/ selected/);
-    for (let count = 5; count >= 0; count--) await revert(count);
+    assert.match(await overlay('.values'), /English.*Spanish/);
+    for (let count = 7; count >= 0; count--) await revert(count);
     assert.equal(await page.locator('#state').textContent(), 'Before recording | false | Light | Compact | 4 | false');
 
-    await enable();
+    assert.equal(await page.locator('#custom-state').textContent(), 'Original description | English');
+    await name.fill('While review is open');
+    assert.deepEqual((await getState()).changes, []);
+    await overlay('header button', true);
+    await page.locator('put-it-back-review').waitFor({ state: 'detached' });
     await name.fill('Removed');
     await page.getByRole('button', { name: 'Show or hide name' }).click();
     await until(async () => (await getState()).changes.length === 1, 'removed control edit');
+    await setRecording(false);
     await review();
     assert.match(await overlay('.status'), /Can’t auto-revert/);
-    assert.match(await overlay('.values'), /Before recording/);
+    assert.match(await overlay('.values'), /While review is open/);
     await overlay('.actions button:nth-child(2)', true);
     await until(async () => (await getState()).changes.length === 0, 'keep removed control');
-    console.log('React settings smoke passed: reverse order, native controls, ARIA switch, sensitive exclusions, missing control, and keep.');
+    await until(async () => (await overlay('section > p')) === 'All caught up. No changes to review.', 'finished review');
+    await page.keyboard.press('Escape');
+    await page.locator('put-it-back-review').waitFor({ state: 'detached', timeout: 5000 });
+    await page.getByRole('button', { name: 'Show or hide name' }).click();
+    await name.fill('While recording is off');
+    assert.equal((await getState()).recording, false);
+    assert.deepEqual((await getState()).changes, []);
+    await setRecording(true);
+    await page.getByRole('textbox', { name: 'Formatted notes' }).fill('Plain replacement');
+    await until(async () => (await getState()).changes.length === 1, 'rich text edit');
+    await review();
+    assert.match(await overlay('.values'), /Formatted.*Plain replacement/);
+    assert.match(await overlay('.status'), /Can’t auto-revert/);
+    assert.equal(await overlay('button.primary:enabled'), undefined);
+    console.log('React settings smoke passed: native and custom controls, review pause and resume, and the explicitly disabled state.');
   }
 } finally {
   await context.close();
