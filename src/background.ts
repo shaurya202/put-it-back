@@ -16,7 +16,7 @@ async function update(message: Request, sender: chrome.runtime.MessageSender): P
     throw new Error('Unsupported request.');
   }
   const key = siteKey(url);
-  const state: SiteState = (await local.get<Record<string, SiteState>>(key))[key] ?? { recording: true, changes: [] };
+  const state: SiteState = (await local.get<Record<string, SiteState>>(key))[key] ?? { recording: false, changes: [] };
   const wasRecording = state.recording;
   switch (message.type) {
     case 'state': return state;

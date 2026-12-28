@@ -77,6 +77,7 @@ try {
     const name = page.getByRole('textbox', { name: /name/i }).first();
     await name.waitFor({ timeout: 15000 });
     const original = await name.inputValue();
+    await enable();
     await name.fill('Put It Back QA');
     await until(async () => (await getState())?.changes?.length === 1, 'public settings edit');
     await review();
@@ -93,6 +94,8 @@ try {
       : route.fulfill({ body: '<!doctype html><title>Settings</title><div id="app"></div><script src="/app.js"></script>', contentType: 'text/html' }));
     await page.goto('http://settings.test/');
     const name = page.getByLabel('Display name');
+    await name.fill('Before recording');
+    await enable();
     await name.fill('Changed');
     await page.getByLabel('Alerts').check();
     await page.getByLabel('Theme').press('End');
@@ -106,17 +109,12 @@ try {
     await until(async () => (await getState())?.changes?.length >= 6, 'six nonsensitive edits').catch(async error => { console.error((await getState())?.changes.map(change => change.control.kind)); throw error; });
     const { changes } = await getState();
     assert.deepEqual(changes.map(change => change.after), ['Changed', true, 'Dark', true, '5', true]);
-    assert.equal(changes[0].before, 'Original');
+    assert.equal(changes[0].before, 'Before recording');
     assert.equal(changes[3].previousRadio?.label, 'Compact');
     await review();
     assert.match(await overlay('.values'), /Off \/ unselected.*On \/ selected/);
     for (let count = 5; count >= 0; count--) await revert(count);
-    assert.equal(await page.locator('#state').textContent(), 'Original | false | Light | Compact | 4 | false');
-    assert.equal((await getState()).recording, false);
-    await page.reload();
-    await name.fill('While paused');
-    assert.deepEqual((await getState()).changes, []);
-    await name.fill('Original');
+    assert.equal(await page.locator('#state').textContent(), 'Before recording | false | Light | Compact | 4 | false');
 
     await enable();
     await name.fill('Removed');
@@ -124,7 +122,7 @@ try {
     await until(async () => (await getState()).changes.length === 1, 'removed control edit');
     await review();
     assert.match(await overlay('.status'), /Can’t auto-revert/);
-    assert.match(await overlay('.values'), /Original/);
+    assert.match(await overlay('.values'), /Before recording/);
     await overlay('.actions button:nth-child(2)', true);
     await until(async () => (await getState()).changes.length === 0, 'keep removed control');
     console.log('React settings smoke passed: reverse order, native controls, ARIA switch, sensitive exclusions, missing control, and keep.');

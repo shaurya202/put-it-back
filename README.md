@@ -10,7 +10,7 @@ Put It Back records settings edits on a website and walks you through them newes
 
 ## Use it
 
-Recording starts automatically on regular webpages. Use **Record settings changes** in the toolbar popup to turn it off for the current site. Choose **Put it back**, or press **Ctrl+Shift+Y** (**Cmd+Shift+Y** on macOS) to open review directly on the page. Chrome lets you change the binding at `chrome://extensions/shortcuts`.
+Open the toolbar popup and turn on **Record settings changes**. Make your edits as usual. Open the popup and choose **Put it back**, or press **Ctrl+Shift+Y** (**Cmd+Shift+Y** on macOS) to open review directly on the page. Chrome lets you change the binding at `chrome://extensions/shortcuts`.
 
 Review pauses recording for that site. It highlights the current control, shows both values, and lets you revert or keep the change before advancing. If the control is unavailable, the old value stays visible so you can restore it manually. If you follow the link to an earlier settings page, reopen the review there.
 
@@ -20,4 +20,4 @@ The extension stores data in `chrome.storage.local` and makes no network request
 
 ## Verification
 
-Run `npx playwright install chromium` once, then `npm run build` and `node qa/smoke.mjs`. The smoke test loads the built extension into an isolated Chromium profile and uses a controlled React settings fixture. To also exercise a public settings demo, run `node qa/smoke.mjs --public` with internet access. On a Windows desktop, run `node qa/shortcut.mjs` for the native shortcut check in a separate Chrome window. React and Playwright are development dependencies used only for verification.
+Run `npx playwright install chromium` once, then `npm run build` and `node qa/smoke.mjs`. The smoke test loads the built extension into an isolated Chromium profile and uses a controlled React settings fixture. To also exercise a public settings demo, run `node qa/smoke.mjs --public` with internet access. On a Windows desktop, run `node qa/shortcut.mjs` for the native shortcut and Redo check in a separate Chrome window. React and Playwright are development dependencies used only for verification.
