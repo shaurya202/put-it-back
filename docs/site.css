@@ -23,6 +23,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a64d13; outline-offs
 nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 27px); }
 nav a, footer > a:last-child { font-size: .86rem; font-weight: 600; text-decoration: none; }
 nav a:last-child { color: var(--blue); }
+.nav-narrow { display: none; }
 nav a:hover, footer > a:last-child:hover { text-decoration: underline; }
 .hero {
   position: relative;
@@ -40,7 +41,8 @@ h1 { margin: 0; font-size: clamp(3.6rem, 8vw, 7rem); letter-spacing: -.075em; li
 h1 span { color: #2263af; }
 .intro > p { margin: 15px 0 22px; font-size: clamp(1.12rem, 2.1vw, 1.4rem); letter-spacing: -.025em; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
-.intro .note { margin: 12px auto 0; color: var(--muted); font-size: .85rem; letter-spacing: normal; max-width: 42ch; }
+.intro .note { margin: 12px auto 0; color: #354e64; font-size: .9rem; letter-spacing: normal; max-width: 42ch; }
+.mobile-shortcuts { display: none; }
 .desktop-items {
   position: absolute;
   top: 144px;
@@ -87,6 +89,7 @@ h1 span { color: #2263af; }
 }
 .shortcut-note:hover { transform: rotate(4deg); }
 .note-keys { display: flex; gap: 4px; }
+.note-keys > span { min-width: 29px; align-self: center; font: 650 .7rem system-ui, sans-serif; }
 .note-keys kbd { color: #513a29; background: #fff9da; border-color: #c8aa69; box-shadow: 0 2px 0 #d5b26e; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -100,6 +103,12 @@ h1 span { color: #2263af; }
 .secondary:hover { background: linear-gradient(#fff, #e3edf7 50%, #cfdff0); }
 .small { min-height: 32px; font-size: .78rem; padding: 6px 11px; }
 .demo { width: min(100%, 770px); margin: 35px 0 0; min-width: 0; scroll-margin-top: 20px; }
+.recording-preview { position: relative; overflow: hidden; border: 1px solid #365678; border-radius: 13px; background: #17253b; box-shadow: 0 16px 42px #1a3e6730; }
+.recording-preview img { display: block; width: 100%; height: auto; }
+.play-demo { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); white-space: nowrap; }
+.interactive { margin-top: 12px; }
+.interactive summary { width: fit-content; margin-inline: auto; color: var(--blue); font-size: .9rem; font-weight: 650; cursor: pointer; }
+.interactive .scene { margin-top: 10px; }
 .scene {
   min-height: 406px; position: relative; padding: 33px 35px 47px;
   border: 1px solid #365678; border-radius: 15px;
@@ -154,7 +163,7 @@ h1 span { color: #2263af; }
 .review-card p { margin: 0 0 9px; min-height: 1.3rem; font-size: .83rem; }
 .review-card del { color: var(--muted); }
 .actions { display: flex; gap: 7px; padding: 0 11px 11px; }
-figcaption { margin-top: 10px; text-align: center; font: .75rem/1.4 ui-monospace, monospace; color: var(--muted); }
+figcaption { margin-top: 10px; text-align: center; font: .81rem/1.4 ui-monospace, monospace; color: #354e64; }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding-block: 31px; }
 .feature h2 { margin: 0; font-size: 1rem; }
 #shortcut { scroll-margin-top: 20px; }
@@ -163,17 +172,23 @@ kbd, code { font: .82em ui-monospace, monospace; background: #e5effa; border: 1p
 .install { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; align-items: center; border: 1px solid #b9cfe5; border-radius: 14px; padding: 27px; background: #edf5ff; scroll-margin-top: 20px; }
 .install h2 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -.06em; line-height: 1.04; }
 .install .button { margin-top: 16px; }
+.source-link { display: inline-block; margin: 14px 0 0 9px; color: var(--blue); font-size: .87rem; }
 .install ol { margin: 0; padding-left: 22px; }
 .install li + li { margin-top: 8px; }
 footer { padding-block: 22px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
 @media (max-width: 910px) {
   .desktop-items { display: none; }
+  .mobile-shortcuts { display: inline-block; color: #354e64; margin-top: 10px; font-size: .81rem; text-underline-offset: 2px; }
 }
 @media (max-width: 730px) {
   .session-log { display: none; }
 }
 @media (max-width: 590px) {
+  .top { padding-inline: 12px; }
+  nav { gap: 11px; }
+  .nav-wide { display: none; }
+  .nav-narrow { display: inline; }
   .hero { padding: 54px 15px 28px; }
   .demo { margin-top: 26px; }
   .scene { min-height: 394px; padding: 19px 12px 158px; }
@@ -185,6 +200,5 @@ footer { padding-block: 22px; }
   .install { padding: 20px; }
 }
 @media (max-width: 400px) {
-  nav a:last-child { display: none; }
   .intro .note { max-width: 34ch; }
 }

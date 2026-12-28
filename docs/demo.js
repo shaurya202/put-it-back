@@ -10,6 +10,26 @@ const reset = byId('reset');
 const values = byId('values');
 const rows = Array.from(document.querySelectorAll('.session-row'));
 let current = 0;
+const play = byId('play-demo');
+const frame = byId('recording-frame');
+let stopTimer;
+
+function stopPreview() {
+  clearTimeout(stopTimer);
+  stopTimer = undefined;
+  frame.src = './revert-preview.png';
+  play.textContent = 'Play 10-second demo';
+}
+
+play.addEventListener('click', () => {
+  if (stopTimer !== undefined) {
+    stopPreview();
+    return;
+  }
+  frame.src = './revert-demo.gif';
+  play.textContent = 'Stop demo';
+  stopTimer = setTimeout(stopPreview, 10300);
+});
 
 function draw() {
   const change = changes[current];
