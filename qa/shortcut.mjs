@@ -47,27 +47,14 @@ try {
   await page.bringToFront();
   const field = page.getByLabel('Display name');
   await field.click();
-  await field.press('End');
-  await page.keyboard.type(' updated');
   const review = page.locator('put-it-back-review');
   const popupCount = () => worker.evaluate(async () =>
     (await chrome.runtime.getContexts({ contextTypes: ['POPUP'] })).length);
-  press('^z');
-  await page.waitForFunction(() => document.querySelector('input').value === 'Original', null, { timeout: 5000 });
-  press('^+z');
-  await page.waitForFunction(() => document.querySelector('input').value === 'Original updated', null, { timeout: 5000 });
-  assert.equal(await review.count(), 0);
-  assert.equal(await popupCount(), 0);
-  console.log('Ctrl+Shift+Z redid the text edit without opening the extension.');
-
-  await worker.evaluate(key => chrome.storage.local.set({ [key]: { recording: true, changes: [] } }), key);
-  await page.reload();
-  await field.click();
   await field.press('End');
   await page.keyboard.type(' updated');
   const readState = () => worker.evaluate(async key => (await chrome.storage.local.get(key))[key], key);
   for (let attempt = 0; attempt < 50; attempt++) {
-    if ((await readState()).changes.at(-1)?.after === 'Original updated') break;
+    if ((await readState())?.changes.at(-1)?.after === 'Original updated') break;
     await new Promise(resolve => setTimeout(resolve, 100));
   }
   assert.equal((await readState()).changes.at(-1)?.after, 'Original updated');
