@@ -6,8 +6,8 @@
   <meta name="description" content="Put It Back is a Chrome extension that helps you undo settings changes one at a time.">
   <meta name="theme-color" content="#e9f3fa">
   <title>Put It Back · A little undo button for web settings</title>
-  <link rel="stylesheet" href="./site.css">
-  <script src="./demo.js" defer></script>
+  <link rel="stylesheet" href="./site.css?v=desktop-notes">
+  <script src="./demo.js?v=desktop-notes" defer></script>
 </head>
 <body>
   <header class="top shell">
@@ -22,19 +22,29 @@
     <section class="hero" aria-labelledby="headline">
       <div class="intro">
         <h1 id="headline">put it back<span>.</span></h1>
-        <p>A little undo button for web settings.</p>
+        <p>For when you change a setting and instantly regret it.</p>
         <div class="hero-actions">
           <a class="button primary" href="#install">Get the Chrome extension <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="#demo">Try the demo <span aria-hidden="true">↘</span></a>
         </div>
-        <p class="note">Turn on recording, change your settings, then rewind one edit at a time.</p>
+        <p class="note">Turn on recording before you tinker. Put It Back remembers what was there.</p>
+      </div>
+      <div class="desktop-items">
+        <a class="desktop-file" href="#install">
+          <span class="file-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>install.txt</span>
+        </a>
+        <a class="shortcut-note" href="#shortcut">
+          <span>shortcut to review</span>
+          <span class="note-keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Y</kbd></span>
+        </a>
       </div>
       <figure id="demo" class="demo" aria-labelledby="demo-caption">
         <div class="scene">
           <div class="browser">
             <div class="browser-bar">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span>example / preferences</span>
+              <span>preferences.demo</span>
             </div>
             <div class="settings">
               <h2>Preferences</h2>
@@ -47,6 +57,11 @@
                 <span class="select" id="density">Comfortable <span aria-hidden="true">⌄</span></span>
               </div>
             </div>
+          </div>
+          <div class="session-log" aria-hidden="true">
+            <span class="session-title">change history</span>
+            <span class="session-row"><i></i> Layout density</span>
+            <span class="session-row"><i></i> Email alerts</span>
           </div>
           <div class="review-card">
             <div class="review-heading"><span class="mark" aria-hidden="true">↶</span><strong>Put It Back</strong><span id="step" class="step">1 of 2</span></div>
@@ -61,17 +76,17 @@
             </div>
           </div>
         </div>
-        <figcaption id="demo-caption">Try the demo. Revert a change or keep it.</figcaption>
+        <figcaption id="demo-caption">Try it here. Put one setting back and keep the other.</figcaption>
       </figure>
     </section>
     <section class="details shell" aria-label="Using Put It Back">
-      <article class="feature">
-        <h2>Backtrack with a shortcut</h2>
+      <article class="feature" id="shortcut">
+        <h2>Skip the toolbar</h2>
         <p>Open review from the toolbar or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>. On Mac, use <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>.</p>
       </article>
       <article class="feature">
-        <h2>Your settings stay yours</h2>
-        <p>History is stored locally in Chrome. Passwords and fields marked sensitive are skipped.</p>
+        <h2>What gets saved?</h2>
+        <p>Chrome stores the old and new values on your machine. Passwords and fields marked sensitive are skipped.</p>
       </article>
     </section>
     <section id="install" class="install shell" aria-labelledby="install-title">

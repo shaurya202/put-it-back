@@ -8,11 +8,16 @@ const revert = byId('revert');
 const keep = byId('keep');
 const reset = byId('reset');
 const values = byId('values');
+const rows = Array.from(document.querySelectorAll('.session-row'));
 let current = 0;
 
 function draw() {
   const change = changes[current];
   for (const item of changes) byId(item.row).classList.toggle('highlighted', item === change);
+  rows.forEach((row, index) => {
+    row.classList.toggle('reviewed', index < current);
+    row.classList.toggle('current', index === current);
+  });
   byId('step').textContent = change ? `${current + 1} of ${changes.length}` : '';
   byId('control').textContent = change?.label ?? 'All caught up.';
   if (change) {
@@ -49,3 +54,5 @@ reset.addEventListener('click', () => {
   draw();
   revert.focus();
 });
+
+draw();

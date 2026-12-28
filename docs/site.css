@@ -25,13 +25,15 @@ nav a, footer > a:last-child { font-size: .86rem; font-weight: 600; text-decorat
 nav a:last-child { color: var(--blue); }
 nav a:hover, footer > a:last-child:hover { text-decoration: underline; }
 .hero {
+  position: relative;
   display: grid;
   justify-items: center;
   padding: clamp(55px, 8vw, 98px) 24px 42px;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(circle, #8da9c46c 1px, transparent 1.2px) center top / 22px 22px,
-    linear-gradient(155deg, #e5f3ff 5%, #f1f7fc 50%, #d6ebff 100%);
+    radial-gradient(circle, #527d8c53 .85px, transparent 1.15px) center top / 19px 19px,
+    radial-gradient(ellipse at 52% 6%, #fffdf0 0, transparent 55%),
+    linear-gradient(158deg, #dbedf7 6%, #e9f2e7 48%, #c5e2eb 100%);
 }
 .intro { text-align: center; }
 h1 { margin: 0; font-size: clamp(3.6rem, 8vw, 7rem); letter-spacing: -.075em; line-height: .98; font-weight: 740; }
@@ -39,6 +41,53 @@ h1 span { color: #2263af; }
 .intro > p { margin: 15px 0 22px; font-size: clamp(1.12rem, 2.1vw, 1.4rem); letter-spacing: -.025em; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .intro .note { margin: 12px auto 0; color: var(--muted); font-size: .85rem; letter-spacing: normal; max-width: 42ch; }
+.desktop-items {
+  position: absolute;
+  top: 144px;
+  left: 50%;
+  width: min(90%, 1140px);
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  pointer-events: none;
+}
+.desktop-file, .shortcut-note { position: relative; pointer-events: auto; }
+.desktop-file {
+  display: grid; place-items: center; gap: 7px; padding: 9px 13px;
+  border-radius: 7px; margin: 86px 0 0 10px;
+  font: .76rem ui-monospace, monospace; text-decoration: none;
+  transform: rotate(-7deg);
+}
+.desktop-file:hover { background: #f6fcffbd; }
+.file-icon {
+  position: relative; display: grid; align-content: end; gap: 5px;
+  width: 43px; height: 52px; padding: 10px 9px;
+  color: var(--blue); background: #fbfdff; border: 1px solid #63829f;
+  border-radius: 4px 14px 4px 4px; box-shadow: 3px 4px 0 #5c8da859;
+}
+.file-icon::after {
+  content: ""; position: absolute; top: 0; right: 0;
+  width: 13px; height: 13px; border: 1px solid #63829f; border-width: 0 0 1px 1px;
+  border-radius: 0 12px 0 3px; background: #d5e7fa;
+}
+.file-icon i { height: 1px; background: #7f9fbe; }
+.file-icon i:last-child { width: 70%; }
+.shortcut-note {
+  display: grid; gap: 8px; margin-right: 3%; padding: 19px 16px 14px;
+  background: repeating-linear-gradient(transparent 0 17px, #bc9b681b 17px 18px), #fff0b7;
+  color: #513a29; border: 1px solid #d9b875; border-radius: 2px 2px 11px 3px;
+  box-shadow: 3px 6px 7px #39495422; transform: rotate(7deg);
+  font: 700 .83rem/1.25 "Segoe Print", "Comic Sans MS", cursive; text-decoration: none;
+}
+.shortcut-note::before {
+  content: ""; position: absolute; top: -8px; left: calc(50% - 25px);
+  width: 50px; height: 17px; transform: rotate(-11deg);
+  background: #e89e6099; border-inline: 1px dashed #b475425c;
+}
+.shortcut-note:hover { transform: rotate(4deg); }
+.note-keys { display: flex; gap: 4px; }
+.note-keys kbd { color: #513a29; background: #fff9da; border-color: #c8aa69; box-shadow: 0 2px 0 #d5b26e; }
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 40px; padding: 8px 17px; border-radius: 999px; border: 1px solid;
@@ -54,7 +103,10 @@ h1 span { color: #2263af; }
 .scene {
   min-height: 406px; position: relative; padding: 33px 35px 47px;
   border: 1px solid #365678; border-radius: 15px;
-  background: radial-gradient(ellipse at 65% 115%, #579bda, transparent 65%), linear-gradient(140deg, #172f4b, #265d8b);
+  background:
+    radial-gradient(ellipse at 20% 122%, #235963 0 40%, transparent 40.5%),
+    radial-gradient(ellipse at 106% 116%, #7cc0c1 0 27%, #438394 27.4% 47%, transparent 47.5%),
+    linear-gradient(140deg, #142d4b, #306a86);
   box-shadow: 0 16px 42px #1a3e6730, inset 0 1px 0 #ffffff60;
 }
 .browser { width: 74%; border: 1px solid #637990; overflow: hidden; border-radius: 10px; background: #f8fbff; box-shadow: 0 15px 38px #10264550; }
@@ -82,6 +134,18 @@ h1 span { color: #2263af; }
   background: #f9fbff; border: 1px solid #5b7594; overflow: hidden; border-radius: 10px;
   box-shadow: 0 12px 25px #0c28485c;
 }
+.session-log {
+  display: grid; position: absolute; top: 58px; right: 17px; width: 142px;
+  border: 1px solid #81a5b8; border-radius: 7px;
+  color: #e3f2f8; background: #102e44; overflow: hidden;
+  font: .68rem/1.3 ui-monospace, monospace; box-shadow: 2px 5px 10px #102a433b;
+}
+.session-title { padding: 6px 8px; color: #16324a; background: #bfdae5; }
+.session-row { padding: 6px 7px; white-space: nowrap; }
+.session-row i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #8096a7; }
+.session-row.current { background: #294961; }
+.session-row.current i { background: #ffd689; }
+.session-row.reviewed i { background: #88e4b0; }
 .review-heading { display: flex; align-items: center; gap: 7px; padding: 7px 10px; background: linear-gradient(#f7faff, #dce8f5); border-bottom: 1px solid #b5c7da; font-size: .82rem; }
 .mark { width: 20px; height: 20px; font-size: 1rem; border-radius: 5px; }
 .step { margin-left: auto; color: var(--muted); font-size: .72rem; }
@@ -93,6 +157,7 @@ h1 span { color: #2263af; }
 figcaption { margin-top: 10px; text-align: center; font: .75rem/1.4 ui-monospace, monospace; color: var(--muted); }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding-block: 31px; }
 .feature h2 { margin: 0; font-size: 1rem; }
+#shortcut { scroll-margin-top: 20px; }
 .feature p, .install p { color: var(--muted); margin: .3em 0 0; }
 kbd, code { font: .82em ui-monospace, monospace; background: #e5effa; border: 1px solid #cedded; border-radius: 4px; padding: 1px 4px; color: #214877; overflow-wrap: anywhere; }
 .install { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px; align-items: center; border: 1px solid #b9cfe5; border-radius: 14px; padding: 27px; background: #edf5ff; scroll-margin-top: 20px; }
@@ -102,6 +167,12 @@ kbd, code { font: .82em ui-monospace, monospace; background: #e5effa; border: 1p
 .install li + li { margin-top: 8px; }
 footer { padding-block: 22px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%); }
+@media (max-width: 910px) {
+  .desktop-items { display: none; }
+}
+@media (max-width: 730px) {
+  .session-log { display: none; }
+}
 @media (max-width: 590px) {
   .hero { padding: 54px 15px 28px; }
   .demo { margin-top: 26px; }
