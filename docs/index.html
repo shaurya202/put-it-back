@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Put It Back is a Chrome extension that helps you undo settings changes one at a time.">
+  <meta name="theme-color" content="#fffaf2">
+  <title>Put It Back · A little undo button for web settings</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="./" aria-label="Put It Back home"><span aria-hidden="true">↶</span> put it back</a>
+    <nav aria-label="Main">
+      <a href="#demo">Try it</a>
+      <a href="https://github.com/shaurya202/put-it-back">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero shell" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Go ahead.<br>Change things<span>.</span></h1>
+        <p>A little undo button for web settings. Turn on recording, make your changes, and walk them back one at a time.</p>
+        <a class="button primary" href="#install">Get the Chrome extension <span aria-hidden="true">↘</span></a>
+        <p class="note">Free to use. Your history stays in Chrome.</p>
+      </div>
+      <figure id="demo" class="demo" aria-labelledby="demo-caption">
+        <div class="scene">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>example / preferences</span>
+            </div>
+            <div class="settings">
+              <h2>Preferences</h2>
+              <div class="setting" id="alerts-row">
+                <div><strong>Email alerts</strong><small>Get a heads-up in your inbox</small></div>
+                <span class="switch" id="alerts"><b aria-hidden="true"></b><span class="sr-only" id="alerts-value">Off</span></span>
+              </div>
+              <div class="setting highlighted" id="density-row">
+                <div><strong>Layout density</strong><small>Space between items</small></div>
+                <span class="select" id="density">Comfortable <span aria-hidden="true">⌄</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-heading"><span class="mark" aria-hidden="true">↶</span><strong>Put It Back</strong><span id="step" class="step">1 of 2</span></div>
+            <div id="summary" aria-live="polite">
+              <h3 id="control">Layout density</h3>
+              <p id="values"><del>Compact</del><span aria-hidden="true"> → </span><b>Comfortable</b></p>
+            </div>
+            <div class="actions">
+              <button class="button small primary" id="revert" type="button">Revert this one</button>
+              <button class="button small secondary" id="keep" type="button">Keep it</button>
+              <button class="button small secondary" id="reset" type="button" hidden>Reset demo <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+        </div>
+        <figcaption id="demo-caption">Try the demo. Revert a change or keep it.</figcaption>
+      </figure>
+    </section>
+    <section class="details shell" aria-label="Using Put It Back">
+      <article class="feature">
+        <h2>Backtrack with a shortcut</h2>
+        <p>Open review from the toolbar or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>. On Mac, use <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>.</p>
+      </article>
+      <article class="feature">
+        <h2>Your settings stay yours</h2>
+        <p>History is stored locally in Chrome. Passwords and fields marked sensitive are skipped.</p>
+      </article>
+    </section>
+    <section id="install" class="install shell" aria-labelledby="install-title">
+      <div>
+        <h2 id="install-title">Set it up in Chrome.</h2>
+        <p>Install from the GitHub source as an unpacked extension.</p>
+        <a href="https://github.com/shaurya202/put-it-back/archive/refs/heads/main.zip" class="button primary">Download source <span aria-hidden="true">↓</span></a>
+      </div>
+      <ol>
+        <li>Unzip the source and open the folder in a terminal. Use Node.js 22.12 or newer.</li>
+        <li>Run <code>npm ci</code> and <code>npm run build</code>.</li>
+        <li>In <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and choose the <code>dist</code> folder.</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="shell"><a class="brand" href="./"><span aria-hidden="true">↶</span> put it back</a><a href="https://github.com/shaurya202/put-it-back">View source on GitHub <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
